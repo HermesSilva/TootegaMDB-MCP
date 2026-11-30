@@ -7,7 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 # Controle de build: cada build de distribuição soma um ao número em BUILD.
-# O número entra no executável (tmdb version -> 1.0.0.N) e no nome do .vsix.
+# O número é a terceira parte da versão: executável (tmdb version -> 1.0.N), extensão e .vsix.
 # Para gerar de novo sem somar:  KEEP_BUILD=1 bash scripts/build-dist.sh
 build=$(cat BUILD 2>/dev/null || echo 0)
 if [ -z "${KEEP_BUILD:-}" ]; then

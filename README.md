@@ -43,9 +43,10 @@ pwsh scripts\package.ps1        # produces dist\tootega-mdb-<version>.<build>.vs
 
 ## Version and build
 
-The product version lives in `core/src/tm.h` (`TM_VERSION_BASE`) and in `extension/package.json`.
+The version is `major.minor.BUILD`: major and minor live in `core/src/tm.h` (`TM_VERSION_BASE`).
 The `BUILD` file holds the build number: `scripts/build-dist.sh` adds one on every run, and the
-number goes into the executable (`tmdb version` → `1.0.0.N`) and into the `.vsix` file name.
+number is the third part everywhere (`tmdb version` → `1.0.N`); `scripts/package.ps1` writes the
+same version into `extension/package.json` and the `.vsix` file name.
 
 ## Diagnostics
 

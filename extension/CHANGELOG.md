@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.0.11
+
+- Version numbers are now `1.0.<build>` everywhere: the extension shows the same number as
+  `tmdb version` and the `.vsix` file (before, the extension stayed at 1.0.0).
 
 - MariaDB is now its own database type in the connections screen (own tab, `"type": "mariadb"`,
   `mariadb://` URLs). It uses the same native driver as MySQL; `list_connections` reports

@@ -24,10 +24,20 @@ try {
     # README viram URLs absolutas (ex.: https://raw.githubusercontent.com/ORG/REPO/main/extension).
     # Sem ele o pacote mantém os caminhos relativos: funciona instalado localmente, mas as
     # animações não apareceriam na página do Marketplace.
-    # O nome do pacote leva o número do build que gerou os binários (arquivo BUILD).
-    $build = (Get-Content (Join-Path $root 'BUILD') -ErrorAction SilentlyContinue | Select-Object -First 1)
-    $version = (Get-Content (Join-Path $ext 'package.json') -Raw | ConvertFrom-Json).version
-    $vsix = Join-Path $root "dist\tootega-mdb-$version.$build.vsix"
+    # A versão da extensão é maior.menor.BUILD, o mesmo número do executável (tmdb version).
+    # O VS Code só aceita três partes, então o build é a terceira; o package.json é atualizado aqui.
+    $build = (Get-Content (Join-Path $root 'BUILD') -ErrorAction SilentlyContinue | Select-Object -First 1).Trim()
+    $pkgPath = Join-Path $ext 'package.json'
+    $pkgText = [IO.File]::ReadAllText($pkgPath, [Text.Encoding]::UTF8)
+    $current = ($pkgText | ConvertFrom-Json).version
+    $version = (($current -split '\.')[0..1] -join '.') + ".$build"
+    if ($version -ne $current) {
+        $pkgText = [regex]::Replace($pkgText, '("version"\s*:\s*")[^"]*(")', "`${1}$version`${2}", 1)
+        [IO.File]::WriteAllText($pkgPath, $pkgText, (New-Object Text.UTF8Encoding $false))
+    }
+    $exeVersion = (& (Join-Path $root 'dist\win32-x64\tmdb.exe') version) -replace '^\S+\s+', ''
+    if ($exeVersion -ne $version) { throw "Versão do executável ($exeVersion) difere da extensão ($version): gere os binários de novo" }
+    $vsix = Join-Path $root "dist\tootega-mdb-$version.vsix"
     $vsceArgs = @('package', '--no-dependencies', '--allow-missing-repository', '--skip-license', '--out', $vsix)
     if ($ImagesUrl) { $vsceArgs += @('--baseImagesUrl', $ImagesUrl, '--baseContentUrl', $ImagesUrl) }
     else { $vsceArgs += '--no-rewrite-relative-links' }

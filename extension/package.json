@@ -2,7 +2,7 @@
   "name": "tootega-mdb",
   "displayName": "%ext.displayName%",
   "description": "%ext.description%",
-  "version": "1.0.0",
+  "version": "1.0.11",
   "publisher": "HermesSilva",
   "repository": {
     "type": "git",

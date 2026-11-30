@@ -13,9 +13,10 @@
 
 #define TM_NAME    "tootega-mdb"
 #define TM_TITLE   "Tootega Multi-Database MCP"
-/* Versão = produto (aqui) + número do build (arquivo BUILD, somado a cada build de
- * distribuição por scripts/build-dist.sh e passado pelo Makefile). */
-#define TM_VERSION_BASE "1.0.0"
+/* Versão = maior.menor (aqui) + número do build como terceira parte (arquivo BUILD, somado a
+ * cada build de distribuição por scripts/build-dist.sh e passado pelo Makefile). Três partes
+ * porque o VS Code e o Marketplace só aceitam semver: a extensão leva o mesmo número. */
+#define TM_VERSION_BASE "1.0"
 #ifndef TM_BUILD
 #  define TM_BUILD 0
 #endif
