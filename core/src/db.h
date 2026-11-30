@@ -20,6 +20,7 @@ typedef struct tm_conn_cfg {
     char      *id;       /* estável; liga a conexão ao segredo */
     char      *name;
     tm_flavor  flavor;
+    bool       mariadb;  /* FL_MYSQL configurado como "mariadb": mesmo driver, outro rótulo */
     char      *host;
     int        port;
     char      *user;

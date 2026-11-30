@@ -1,8 +1,8 @@
 {
   "ext.displayName": "Tootega Multi-Database MCP",
-  "ext.description": "Servidor MCP para PostgreSQL, MySQL, SQL Server e Oracle. Núcleo nativo em C sem dependências, somente leitura por padrão.",
+  "ext.description": "Servidor MCP para PostgreSQL, MySQL, MariaDB, SQL Server e Oracle. Núcleo nativo em C sem dependências, somente leitura por padrão.",
   "wt.title": "Comece a usar o Tootega Multi-Database MCP",
-  "wt.description": "Conecte o seu agente de IA a PostgreSQL, MySQL, SQL Server e Oracle em dois passos.",
+  "wt.description": "Conecte o seu agente de IA a PostgreSQL, MySQL, MariaDB, SQL Server e Oracle em dois passos.",
   "wt.configure.title": "Inclua uma conexão de banco",
   "wt.configure.description": "Abra a tela de conexões, inclua uma conexão e teste.\n[Configurar Conexões](command:tootegaMdb.configure)",
   "wt.ask.title": "Pergunte ao agente sobre os seus dados",

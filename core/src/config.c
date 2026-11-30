@@ -97,6 +97,7 @@ int cfg_parse_conn(const js_val *obj, const js_val *secrets, tm_conn_cfg *c, tm_
     if (f < 0) return tm_fail(err, TM_E_CONFIG, T(M_CFG_FLAVOR), name, type);
 
     c->flavor = (tm_flavor)f;
+    c->mariadb = tm_stricmp(type, "mariadb") == 0;
     c->name = tm_strdup(name);
     c->id = dup_str(obj, "id");
     if (!c->id) c->id = tm_strdup(name);

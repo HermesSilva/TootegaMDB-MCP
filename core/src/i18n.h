@@ -96,11 +96,11 @@
     X(M_ARG_REQUIRED, "Missing required argument '%s'", "Falta o argumento obrigatório '%s'") \
     X(M_TOOL_UNKNOWN, "Unknown tool '%s'", "Ferramenta desconhecida '%s'") \
     X(M_INSTRUCTIONS, \
-      "Database access for PostgreSQL, MySQL, SQL Server and Oracle. Start with list_connections, " \
+      "Database access for PostgreSQL, MySQL, MariaDB, SQL Server and Oracle. Start with list_connections, " \
       "then explore with list_schemas, list_tables and describe_table before writing SQL. " \
       "Use each database's own SQL dialect. Connections are read-only unless marked otherwise; " \
       "results are capped, so filter and aggregate in SQL instead of fetching everything.", \
-      "Acesso a bancos PostgreSQL, MySQL, SQL Server e Oracle. Comece por list_connections e " \
+      "Acesso a bancos PostgreSQL, MySQL, MariaDB, SQL Server e Oracle. Comece por list_connections e " \
       "explore com list_schemas, list_tables e describe_table antes de escrever SQL. " \
       "Use o dialeto SQL de cada banco. As conexões são somente leitura, salvo indicação contrária; " \
       "os resultados têm limite, então filtre e agregue no SQL em vez de trazer tudo.") \

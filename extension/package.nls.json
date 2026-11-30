@@ -1,8 +1,8 @@
 {
   "ext.displayName": "Tootega Multi-Database MCP",
-  "ext.description": "MCP server for PostgreSQL, MySQL, SQL Server and Oracle. Native C core with zero dependencies, read-only by default.",
+  "ext.description": "MCP server for PostgreSQL, MySQL, MariaDB, SQL Server and Oracle. Native C core with zero dependencies, read-only by default.",
   "wt.title": "Get started with Tootega Multi-Database MCP",
-  "wt.description": "Connect your AI agent to PostgreSQL, MySQL, SQL Server and Oracle in two steps.",
+  "wt.description": "Connect your AI agent to PostgreSQL, MySQL, MariaDB, SQL Server and Oracle in two steps.",
   "wt.configure.title": "Add a database connection",
   "wt.configure.description": "Open the connections screen, add a connection and test it.\n[Configure Connections](command:tootegaMdb.configure)",
   "wt.ask.title": "Ask the agent about your data",

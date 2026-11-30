@@ -69,6 +69,15 @@
         auth, security, limits,
       ],
     },
+    /* Mesmo driver do MySQL no núcleo; sabor próprio para o agente usar o dialeto MariaDB. */
+    mariadb: {
+      label: 'MariaDB', short: 'MA', port: 3306, color: '#2a8a8a',
+      groups: [
+        general,
+        { id: 'server', fields: [host, port, database('mysql')] },
+        auth, security, limits,
+      ],
+    },
     mssql: {
       label: 'SQL Server', short: 'MS', port: 1433, color: '#c8413b',
       groups: [
@@ -97,7 +106,7 @@
     },
   };
 
-  const ORDER = ['postgres', 'mysql', 'mssql', 'oracle'];
+  const ORDER = ['postgres', 'mysql', 'mariadb', 'mssql', 'oracle'];
 
   function defaults(flavor) {
     const c = {
@@ -286,7 +295,7 @@
       }
       return null;
     }
-    if (flavor === 'mysql') {
+    if (flavor === 'mysql' || flavor === 'mariadb') {
       const u = parseUrl(text, ['mysql', 'mariadb', 'mysqlx']);
       return u ? finishUrl(u) : null;
     }

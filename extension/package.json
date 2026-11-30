@@ -26,6 +26,7 @@
     "database",
     "postgresql",
     "mysql",
+    "mariadb",
     "sql server",
     "oracle",
     "copilot",

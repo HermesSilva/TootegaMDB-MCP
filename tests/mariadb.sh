@@ -15,7 +15,8 @@ run() {
 call() { $T call "$@"; }
 Q="'"
 
-run "mysql_native_password"   '"ok":true,"version":"MariaDB 11' call test_connection '{"connection":"maria"}'
+run "tipo mariadb na lista"   '"name":"maria","type":"mariadb"' call list_connections '{}'
+run "mysql_native_password"  '"ok":true,"version":"MariaDB 11' call test_connection '{"connection":"maria"}'
 printf '%s' '{"name":"x","type":"mysql","host":"127.0.0.1","port":53307,"user":"tmdb","password":"errada"}' >/tmp/tmdb_bad.json
 run "senha errada"            '"kind":"auth"' bash -c "${TMDB:-./core/build/tmdb} test </tmp/tmdb_bad.json"
 call execute '{"connection":"maria-rw","sql":"drop table if exists tmdb_t; create table tmdb_t(id int primary key, nome varchar(200) not null, valor decimal(10,2)) default charset=utf8mb4; insert into tmdb_t values (1, '"$Q"'ação 日本語 🚀'"$Q"', 1.5), (2, '"$Q"'b'"$Q"', null)"}' >/dev/null

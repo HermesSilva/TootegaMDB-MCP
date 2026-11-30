@@ -71,7 +71,7 @@ static int t_list_connections(tool_ctx *x)
         jw_key(x->out, "name");
         jw_cstr(x->out, c->name);
         buf_puts(x->out, ",\"type\":");
-        jw_cstr(x->out, flavor_id(c->flavor));
+        jw_cstr(x->out, c->mariadb ? "mariadb" : flavor_id(c->flavor));
         buf_puts(x->out, ",\"host\":");
         jw_cstr(x->out, c->host);
         buf_printf(x->out, ",\"port\":%d", c->port);

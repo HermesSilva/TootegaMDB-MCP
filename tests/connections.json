@@ -39,9 +39,9 @@
     { "id": "t-pg-notls", "name": "pg-notls", "type": "postgres", "host": "127.0.0.1", "port": 55432,
       "user": "tmdb", "password": "Tmdb_Test_123", "database": "tmdb", "sslMode": "require" },
 
-    { "id": "t-maria", "name": "maria", "type": "mysql", "host": "127.0.0.1", "port": 53307,
+    { "id": "t-maria", "name": "maria", "type": "mariadb", "host": "127.0.0.1", "port": 53307,
       "user": "tmdb", "password": "Tmdb_Test_123", "database": "tmdb" },
-    { "id": "t-maria-rw", "name": "maria-rw", "type": "mysql", "host": "127.0.0.1", "port": 53307,
+    { "id": "t-maria-rw", "name": "maria-rw", "type": "mariadb", "host": "127.0.0.1", "port": 53307,
       "user": "root", "password": "Tmdb_Test_123", "database": "tmdb", "readOnly": false },
 
     { "id": "t-ms", "name": "ms", "type": "mssql", "host": "127.0.0.1", "port": 51433,

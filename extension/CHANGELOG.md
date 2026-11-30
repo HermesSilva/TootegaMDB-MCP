@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- MariaDB is now its own database type in the connections screen (own tab, `"type": "mariadb"`,
+  `mariadb://` URLs). It uses the same native driver as MySQL; `list_connections` reports
+  `mariadb` so the agent writes MariaDB SQL. Existing `mysql` connections keep working.
+
 ## 1.0.0
 
 First version.

@@ -24,7 +24,7 @@ function check(name, cond, detail) {
     await page.evaluate(() => { window.__testDelay = 50; });
 
     console.log('== estado inicial');
-    check('quatro abas', (await page.locator('.tab').count()) === 4);
+    check('cinco abas', (await page.locator('.tab').count()) === 5);
     check('idioma português', (await text('.list-title')).toUpperCase() === 'CONEXÕES');
     check('lista vazia com atalho', (await text('.list-empty')).includes('Nenhuma conexão PostgreSQL'));
     check('Remover desabilitado sem seleção', await page.locator('#btn-remove').isDisabled());
@@ -125,12 +125,23 @@ function check(name, cond, detail) {
     check('URL MySQL', (await value('#f-host')) === 'mysql.corp' && (await value('#f-port')) === '3307' &&
       (await value('#f-user')) === 'app' && (await value('#f-password')) === 's@nha' && (await value('#f-sslMode')) === 'require');
 
+    console.log('== MariaDB com URL');
+    await page.click('.tab[data-flavor="mariadb"]');
+    await page.click('#btn-add');
+    check('porta padrão MariaDB', (await value('#f-port')) === '3306');
+    await page.click('#btn-paste');
+    await page.fill('.paste textarea', 'mariadb://leitor:x@maria.corp:3310/erp');
+    await page.click('#btn-paste-apply');
+    check('URL MariaDB', (await value('#f-host')) === 'maria.corp' && (await value('#f-port')) === '3310' &&
+      (await value('#f-user')) === 'leitor' && (await value('#f-database')) === 'erp');
+
     console.log('== escrita liberada e descartar');
     await page.uncheck('#f-readOnly');
     check('aviso de escrita liberada', (await text('.field.check.warn .hint')).includes('Escrita liberada'));
     check('ícone de escrita na lista', (await page.locator('.item.active .mode.rw').count()) === 1);
     await page.click('#btn-discard');
     check('descartar volta ao salvo', (await page.locator('.tab[data-flavor="mysql"] .count').innerText()) === '0' &&
+      (await page.locator('.tab[data-flavor="mariadb"] .count').innerText()) === '0' &&
       (await page.locator('.tab[data-flavor="postgres"] .count').innerText()) === '1');
 
     console.log('== inglês');
