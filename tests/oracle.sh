@@ -41,6 +41,7 @@ echo "== consulta e tipos"
 run "número, texto, nvarchar, raw" '[1,"item 1",1,1,"ação","0xdeadbeef",12345678901234567890123456789012345678,"2024-02-29 00:00:00",0.1]' call query '{"connection":"ora","sql":"'"$S"'"}'
 run "nomes de tipo"   '"types":["NUMBER","VARCHAR2","NUMBER","NUMBER","NVARCHAR2","RAW","NUMBER","DATE","BINARY_DOUBLE"]' call query '{"connection":"ora","sql":"'"$S"'"}'
 run "números variados" '[0,-1.5,0.001,-0.05,1000000,123.456,-99999999.99]' call query '{"connection":"ora","sql":"select 0, -1.5, 0.001, -0.05, 1000000, 123.456, -99999999.99 from dual"}'
+run "número minúsculo inteiro" "0.$(printf '0%.0s' {1..119})12345678901234567890123456789" call query '{"connection":"ora","sql":"select 1.2345678901234567890123456789e-120 from dual"}'
 run "timestamp"       '"2024-01-02 03:04:05.678"' call query '{"connection":"ora","sql":"select timestamp '"$Q"'2024-01-02 03:04:05.678'"$Q"' from dual"}'
 run "timestamp com fuso" '"2024-03-01 02:30:00 UTC (offset -03:00)"' call query '{"connection":"ora","sql":"select tz from tmdb_t where id = 1"}'
 run "intervalos"      '["+2-03","+4 05:06:07.500000"]' call query '{"connection":"ora","sql":"select ym, ds from tmdb_t where id = 1"}'

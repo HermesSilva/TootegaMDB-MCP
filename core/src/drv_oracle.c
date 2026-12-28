@@ -448,7 +448,7 @@ static void utf16be_cell(tm_dbc *c, tm_result *r, const uint8_t *p, size_t n)
 /* NUMBER: expoente em base 100 e mantissa de dígitos em base 100. */
 static void number_cell(tm_result *r, const uint8_t *p, size_t n)
 {
-    char digits[48], out[140];
+    char digits[48], out[220]; /* o menor NUMBER, 1e-130, tem até 130 casas antes dos seus 40 dígitos */
     bool positive = (p[0] & 0x80) != 0;
     if (n == 1) {
         if (positive) res_cell(r, CK_NUM, "0", 1);
@@ -472,11 +472,11 @@ static void number_cell(tm_result *r, const uint8_t *p, size_t n)
     if (intlen <= 0) {
         out[o++] = '0';
         out[o++] = '.';
-        for (int i = intlen; i < 0 && o < 130; i++) out[o++] = '0';
+        for (int i = intlen; i < 0 && o < 175; i++) out[o++] = '0';
         for (int i = 0; i < nd; i++) out[o++] = digits[i];
     } else {
         int start = o;
-        for (int i = 0; i < intlen && o < 130; i++) out[o++] = i < nd ? digits[i] : '0';
+        for (int i = 0; i < intlen && o < 175; i++) out[o++] = i < nd ? digits[i] : '0';
         /* tira zeros à esquerda da parte inteira, deixando ao menos um */
         int lead = start;
         while (lead < o - 1 && out[lead] == '0') lead++;
