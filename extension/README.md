@@ -351,3 +351,7 @@ senhas que você configurou aqui valem lá também, sem configuração extra.
 - Oracle: banco 12.1 ou mais novo; redirecionamento do listener (shared server, alguns ambientes
   RAC) e a criptografia nativa de rede (NNE) ainda não são suportados.
 - Plataformas: Windows x64 e Linux x64.
+
+## License / Licença
+
+MIT. See the `LICENSE` file. / Veja o arquivo `LICENSE`.

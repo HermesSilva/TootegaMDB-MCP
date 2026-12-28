@@ -55,3 +55,7 @@ tmdb selftest                                  # vetores de teste de toda a crip
 tmdb tlsprobe HOST PORTA verify-full [ca.pem]  # só o aperto de mão TLS, com validação
 tmdb --config arquivo.json call query '{"connection":"x","sql":"select 1"}'
 ```
+
+## Licença
+
+MIT. Veja o arquivo `LICENSE`.

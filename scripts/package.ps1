@@ -18,6 +18,9 @@ foreach ($plat in 'win32-x64', 'linux-x64') {
     Copy-Item $src (Join-Path $dst $exe) -Force
 }
 
+# a licença (fonte única na raiz) vai dentro do pacote
+Copy-Item (Join-Path $root 'LICENSE') (Join-Path $ext 'LICENSE') -Force
+
 Push-Location $ext
 try {
     # O Marketplace só mostra imagens servidas por https. Com -ImagesUrl os caminhos relativos do
@@ -38,7 +41,7 @@ try {
     $exeVersion = (& (Join-Path $root 'dist\win32-x64\tmdb.exe') version) -replace '^\S+\s+', ''
     if ($exeVersion -ne $version) { throw "Versão do executável ($exeVersion) difere da extensão ($version): gere os binários de novo" }
     $vsix = Join-Path $root "dist\tootega-mdb-$version.vsix"
-    $vsceArgs = @('package', '--no-dependencies', '--allow-missing-repository', '--skip-license', '--out', $vsix)
+    $vsceArgs = @('package', '--no-dependencies', '--allow-missing-repository', '--out', $vsix)
     if ($ImagesUrl) { $vsceArgs += @('--baseImagesUrl', $ImagesUrl, '--baseContentUrl', $ImagesUrl) }
     else { $vsceArgs += '--no-rewrite-relative-links' }
     npx --yes '@vscode/vsce' @vsceArgs

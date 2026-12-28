@@ -55,3 +55,7 @@ tmdb selftest                                  # test vectors for all the crypto
 tmdb tlsprobe HOST PORT verify-full [ca.pem]   # TLS handshake only, with validation
 tmdb --config file.json call query '{"connection":"x","sql":"select 1"}'
 ```
+
+## License
+
+MIT. See the `LICENSE` file.

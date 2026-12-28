@@ -2,8 +2,9 @@
   "name": "tootega-mdb",
   "displayName": "%ext.displayName%",
   "description": "%ext.description%",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "publisher": "HermesSilva",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/HermesSilva/TootegaMDB-MCP.git",

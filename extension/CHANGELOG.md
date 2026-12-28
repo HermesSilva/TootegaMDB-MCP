@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.12
+
+- Licensed under the MIT license; the `LICENSE` file ships with the extension.
+
 ## 1.0.11
 
 - Version numbers are now `1.0.<build>` everywhere: the extension shows the same number as
