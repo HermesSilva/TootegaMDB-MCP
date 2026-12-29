@@ -2,7 +2,7 @@
   "name": "tootega-mdb",
   "displayName": "%ext.displayName%",
   "description": "%ext.description%",
-  "version": "1.0.13",
+  "version": "1.0.15",
   "publisher": "HermesSilva",
   "license": "MIT",
   "repository": {
@@ -100,12 +100,14 @@
           "enum": [
             "auto",
             "en",
-            "pt"
+            "pt",
+            "es"
           ],
           "enumDescriptions": [
             "%cfg.language.auto%",
             "English",
-            "Português"
+            "Português",
+            "Español"
           ],
           "default": "auto",
           "description": "%cfg.language%"

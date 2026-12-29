@@ -565,7 +565,7 @@
     const m = ev.data || {};
     if (m.type === 'init' || m.type === 'saved') {
       if (m.lang) t = window.TMDB_STRINGS.translator(m.lang);
-      document.documentElement.lang = m.lang === 'pt' ? 'pt-BR' : 'en';
+      document.documentElement.lang = m.lang === 'pt' ? 'pt-BR' : m.lang;
       S.conns = (m.connections || []).map((c) => Object.assign(defaults(c.type), c,
         c.type === 'oracle' ? { oracleTarget: c.sid && !c.serviceName ? 'sid' : 'serviceName' } : {}));
       S.baseline = snapshot();

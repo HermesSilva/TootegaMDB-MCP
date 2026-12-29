@@ -127,12 +127,13 @@ const char *plat_getenv(const char *name)
 const char *plat_lang(void)
 {
 #ifdef _WIN32
-    return (GetUserDefaultUILanguage() & 0x3FF) == 0x16 ? "pt" : "en"; /* LANG_PORTUGUESE */
+    LANGID id = GetUserDefaultUILanguage() & 0x3FF;
+    return id == 0x16 ? "pt" : id == 0x0A ? "es" : "en"; /* LANG_PORTUGUESE, LANG_SPANISH */
 #else
     static const char *const vars[] = { "LC_ALL", "LC_MESSAGES", "LANG" };
     for (size_t i = 0; i < TM_COUNT(vars); i++) {
         const char *v = plat_getenv(vars[i]);
-        if (v) return tm_strnicmp(v, "pt", 2) == 0 ? "pt" : "en";
+        if (v) return tm_strnicmp(v, "pt", 2) == 0 ? "pt" : tm_strnicmp(v, "es", 2) == 0 ? "es" : "en";
     }
     return "en";
 #endif

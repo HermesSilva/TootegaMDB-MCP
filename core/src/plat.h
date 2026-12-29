@@ -7,7 +7,7 @@
 int         plat_init(void);            /* Winsock, stdio binário */
 int64_t     plat_now_ms(void);          /* relógio monotônico */
 int         plat_random(void *p, size_t n); /* aleatório do SO; 0 = ok */
-const char *plat_lang(void);            /* "pt" ou "en", pelo idioma do SO */
+const char *plat_lang(void);            /* "pt", "es" ou "en", pelo idioma do SO */
 const char *plat_getenv(const char *name);
 char       *plat_default_config_path(void); /* alocado */
 int64_t     plat_file_mtime(const char *path); /* -1 se não existir */

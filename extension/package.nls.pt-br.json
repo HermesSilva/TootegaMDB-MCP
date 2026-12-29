@@ -12,7 +12,7 @@
   "cmd.registerClaudeCode": "Registrar no Claude Code",
   "cfg.registerClaudeCode": "Mantém o servidor registrado no Claude Code (escopo do usuário) automaticamente, para ficar disponível lá sem nenhum passo manual. Requer o CLI do Claude Code.",
   "cfg.language":"Idioma da interface e das descrições das ferramentas MCP.",
-  "cfg.language.auto": "Seguir o idioma do VS Code (português ou inglês)",
+  "cfg.language.auto": "Seguir o idioma do VS Code (inglês, português ou espanhol)",
   "cfg.serverPath": "Caminho do executável tmdb. Deixe vazio para usar o que vem com a extensão.",
   "cfg.verbose": "Faz o servidor MCP escrever um log de diagnóstico (veja a saída do servidor no VS Code)."
 }

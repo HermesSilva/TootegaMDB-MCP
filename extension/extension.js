@@ -22,9 +22,11 @@ const SECRET_PREFIX = 'tootegaMdb.password.';
 /* ---------- idioma ---------- */
 
 function language() {
-  const forced = vscode.workspace.getConfiguration('tootegaMdb').get('language', 'auto');
-  if (forced === 'pt' || forced === 'en') return forced;
-  return String(vscode.env.language || 'en').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+  // dentro da Tootega Cube IDE vale o idioma da IDE; a configuração só conta nos outros editores
+  const forced = vscode.env.uriScheme === 'tootega-cube-ide' ? 'auto' : vscode.workspace.getConfiguration('tootegaMdb').get('language', 'auto');
+  if (STRINGS.all[forced]) return forced;
+  const own = String(vscode.env.language || 'en').toLowerCase().slice(0, 2);
+  return STRINGS.all[own] ? own : 'en';
 }
 
 function t(key, ...args) {
@@ -221,7 +223,7 @@ class ConfigPanel {
     const nonce = crypto.randomBytes(16).toString('base64');
     const uri = (name) => w.asWebviewUri(vscode.Uri.joinPath(media, name));
     return `<!DOCTYPE html>
-<html lang="${language() === 'pt' ? 'pt-BR' : 'en'}">
+<html lang="${language() === 'pt' ? 'pt-BR' : language()}">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy"

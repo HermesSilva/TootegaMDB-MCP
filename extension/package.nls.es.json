@@ -1,0 +1,18 @@
+{
+  "ext.displayName": "Tootega Multi-Database MCP",
+  "ext.description": "Servidor MCP para PostgreSQL, MySQL, MariaDB, SQL Server y Oracle. Núcleo nativo en C, sin dependencias, de solo lectura por defecto.",
+  "wt.title": "Primeros pasos con Tootega Multi-Database MCP",
+  "wt.description": "Conecte su agente de IA a PostgreSQL, MySQL, MariaDB, SQL Server y Oracle en dos pasos.",
+  "wt.configure.title": "Añada una conexión de base de datos",
+  "wt.configure.description": "Abra la pantalla de conexiones, añada una conexión y pruébela.\n[Configurar conexiones](command:tootegaMdb.configure)",
+  "wt.ask.title": "Pregunte al agente sobre sus datos",
+  "wt.ask.description": "Abra el chat en modo agente y haga una pregunta sobre su base de datos.\n[Abrir chat](command:workbench.action.chat.open)",
+  "cmd.configure": "Configurar conexiones",
+  "cmd.copyMcpConfig": "Copiar la configuración MCP para otros clientes",
+  "cmd.registerClaudeCode": "Registrar en Claude Code",
+  "cfg.registerClaudeCode": "Mantiene el servidor registrado en Claude Code (ámbito del usuario) automáticamente, para que esté disponible allí sin ningún paso manual. Necesita la CLI de Claude Code.",
+  "cfg.language": "Idioma de la interfaz y de las descripciones de las herramientas MCP.",
+  "cfg.language.auto": "Seguir el idioma de VS Code (inglés, portugués o español)",
+  "cfg.serverPath": "Ruta del ejecutable tmdb. Déjela vacía para usar el que viene con la extensión.",
+  "cfg.verbose": "Hace que el servidor MCP escriba un registro de diagnóstico (vea la salida del servidor en VS Code)."
+}
