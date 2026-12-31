@@ -2,7 +2,7 @@
   "name": "tootega-mdb",
   "displayName": "%ext.displayName%",
   "description": "%ext.description%",
-  "version": "1.0.15",
+  "version": "1.0.16",
   "publisher": "HermesSilva",
   "license": "MIT",
   "repository": {

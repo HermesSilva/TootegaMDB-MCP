@@ -5,6 +5,8 @@
 #include "tm.h"
 
 int         plat_init(void);            /* Winsock, stdio binário */
+/* Os argumentos em UTF-8. No Windows o CRT os entrega na página de código ANSI (1252, por exemplo). */
+void        plat_args(int *argc, char ***argv);
 int64_t     plat_now_ms(void);          /* relógio monotônico */
 int         plat_random(void *p, size_t n); /* aleatório do SO; 0 = ok */
 const char *plat_lang(void);            /* "pt", "es" ou "en", pelo idioma do SO */

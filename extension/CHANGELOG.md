@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.16
+
+- One connections file per user, shared by VS Code, the editors derived from it and every agent
+  (`%APPDATA%\TootegaMDB` on Windows, `~/.config/tootega-mdb` on Linux). Before, each editor had its own, and an
+  agent saw only the ones of the editor that registered the server last. Yours are brought in, with their
+  passwords, when each editor opens; the old files are left where they are.
+- Saving the connections screen keeps what another editor added while it was open.
+- On Windows, accents in the arguments of `tmdb` (`tmdb call`, `--config`) no longer depend on the code page.
+
 ## 1.0.12
 
 - Licensed under the MIT license; the `LICENSE` file ships with the extension.

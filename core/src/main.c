@@ -39,7 +39,7 @@ static void print_error_json(const tm_err *err)
 /* `tmdb test`: uma conexão em JSON na entrada padrão (a senha não passa por argv,
  * onde ficaria visível na lista de processos). Usado pelo botão Testar da extensão. */
 /* `tmdb secret`: grava e remove senhas no cofre. Lê da entrada padrão
- * {"set":{"id":"senha"},"delete":["id"]} e responde só com os ids que têm senha —
+ * {"set":{"id":"senha"},"delete":["id"],"adopt":"outro connections.json"} e responde só com os ids que têm senha —
  * nenhum valor sai daqui. Com "{}" apenas lista. Usado pela tela de configuração. */
 static int cmd_secret(const char *config_path)
 {
@@ -55,7 +55,9 @@ static int cmd_secret(const char *config_path)
     tm_err_clear(&err);
     if (js_parse(&doc, (const char *)in.p, in.len, &err) == 0) {
         const js_val *set = js_get(doc.root, "set"), *del = js_get(doc.root, "delete");
-        if ((!set && !del) || secrets_update(config_path, set, del, &err) == 0) {
+        const char *adopt = js_get_str(doc.root, "adopt", NULL);
+        if ((!adopt || secrets_adopt(config_path, adopt, &err) == 0) &&
+            ((!set && !del) || secrets_update(config_path, set, del, &err) == 0)) {
             buf_puts(&out, "{\"ok\":true,\"ids\":[");
             if (secrets_load(config_path, &store) == 0) {
                 for (const js_val *m = store.root->child; m; m = m->next) {
@@ -176,6 +178,7 @@ int main(int argc, char **argv)
     int npos = 0;
 
     plat_init();
+    plat_args(&argc, &argv);
     for (int i = 1; i < argc; i++) {
         const char *a = argv[i];
         if (strcmp(a, "--lang") == 0 && i + 1 < argc) lang = argv[++i];

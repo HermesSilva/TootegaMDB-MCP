@@ -16,6 +16,7 @@
 #  include <windows.h>
 #  include <bcrypt.h>
 #  include <wincrypt.h>
+#  include <shellapi.h>
 #  include <fcntl.h>
 #  include <io.h>
 #  include <sys/stat.h>
@@ -103,6 +104,29 @@ static wchar_t *to_wide(const char *s)
     return w;
 }
 #endif
+
+void plat_args(int *argc, char ***argv)
+{
+#ifdef _WIN32
+    int n = 0;
+    wchar_t **wide = CommandLineToArgvW(GetCommandLineW(), &n);
+    if (!wide) return; /* fica o que o CRT deu */
+    char **list = tm_alloc(((size_t)n + 1) * sizeof(char *));
+    for (int i = 0; i < n; i++) {
+        int len = WideCharToMultiByte(CP_UTF8, 0, wide[i], -1, NULL, 0, NULL, NULL);
+        list[i] = tm_alloc(len > 0 ? (size_t)len : 1);
+        list[i][0] = 0;
+        if (len > 0) WideCharToMultiByte(CP_UTF8, 0, wide[i], -1, list[i], len, NULL, NULL);
+    }
+    list[n] = NULL;
+    LocalFree(wide);
+    *argc = n;
+    *argv = list; /* vive até o fim do processo */
+#else
+    (void)argc;
+    (void)argv;
+#endif
+}
 
 const char *plat_getenv(const char *name)
 {

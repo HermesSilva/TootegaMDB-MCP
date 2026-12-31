@@ -14,6 +14,7 @@ const crypto = require('crypto');
 const STRINGS = require('./media/strings.js');
 const { FLAVORS } = require('./media/flavors.js');
 const CLIENTS = require('./clients.js');
+const SHARED = require('./shared.js');
 
 const PROVIDER_ID = 'tootegaMdb';
 const SERVER_LABEL = 'Tootega Multi-Database MCP';
@@ -39,21 +40,32 @@ class Store {
   /** @param {vscode.ExtensionContext} context */
   constructor(context) {
     this.context = context;
-    this.dir = context.globalStorageUri.fsPath;
+    this.dir = SHARED.sharedDir();
     this.file = path.join(this.dir, 'connections.json');
-    this.adopt();
   }
 
-  /** Builds de antes da publicação usavam o publisher "tootega": traz as conexões e o cofre de lá. */
-  adopt() {
-    const old = path.join(path.dirname(this.dir), 'tootega.tootega-mdb');
-    if (fs.existsSync(this.file) || !fs.existsSync(path.join(old, 'connections.json'))) return;
-    try {
-      fs.mkdirSync(this.dir, { recursive: true });
-      for (const name of ['secrets.bin', 'connections.json']) {
-        if (fs.existsSync(path.join(old, name))) fs.copyFileSync(path.join(old, name), path.join(this.dir, name));
-      }
-    } catch (e) { /* sem acesso à pasta antiga: começa vazio */ }
+  /**
+   * Até a 1.0.15 cada editor guardava as suas conexões, e o agente via só as de um deles. Traz para o
+   * arquivo do usuário as deste editor (e as do publisher "tootega", de antes da publicação), com as
+   * senhas, uma vez só: o que for removido depois não volta. Os arquivos antigos ficam onde estão.
+   * Devolve quantas entraram.
+   */
+  async join() {
+    const own = this.context.globalStorageUri.fsPath;
+    const done = this.context.globalState.get('joined', []);
+    let count = 0;
+    for (const dir of [own, path.join(path.dirname(own), 'tootega.tootega-mdb')]) {
+      const old = path.join(dir, 'connections.json');
+      if (done.includes(dir) || !fs.existsSync(old)) continue;
+      const mine = SHARED.readConnections(this.file);
+      const all = SHARED.merged(mine, SHARED.readConnections(old));
+      if (all.length > mine.length) this.save(all);
+      count += all.length - mine.length;
+      await this.vault({ adopt: old });
+      done.push(dir);
+      await this.context.globalState.update('joined', done);
+    }
+    return count;
   }
 
   /** Conexões salvas, sem senhas. */
@@ -242,10 +254,12 @@ class ConfigPanel {
   }
 
   async post(type) {
+    const connections = this.store.load();
+    this.shown = connections.map((c) => c.id);
     await this.panel.webview.postMessage({
       type,
       lang: language(),
-      connections: this.store.load(),
+      connections,
       hasPassword: await this.store.hasPasswordMap(),
     });
   }
@@ -268,12 +282,13 @@ class ConfigPanel {
 
   async save(m) {
     const incoming = Array.isArray(m.connections) ? m.connections : [];
-    const connections = incoming.filter((c) => c && typeof c.id === 'string' && FLAVORS[c.type]).map((c) => {
+    const mine = incoming.filter((c) => c && typeof c.id === 'string' && FLAVORS[c.type]).map((c) => {
       const copy = Object.assign({}, c);
       delete copy.password; // senha nunca vai para o arquivo
       return copy;
     });
-    const before = this.store.load();
+    /* o arquivo é de todos os editores: o que outro incluiu enquanto esta tela estava aberta continua */
+    const { connections, gone: removed } = SHARED.saved(mine, this.shown || [], SHARED.readConnections(this.store.file));
     const kept = new Set(connections.map((c) => c.id));
 
     this.store.save(connections);
@@ -281,8 +296,7 @@ class ConfigPanel {
     const set = {};
     for (const id of Object.keys(m.passwords || {}))
       if (kept.has(id) && m.passwords[id]) set[id] = String(m.passwords[id]);
-    const gone = before.filter((old) => !kept.has(old.id)).map((old) => old.id)
-      .concat((m.cleared || []).map(String)).filter((id) => !set[id]);
+    const gone = removed.concat((m.cleared || []).map(String)).filter((id) => !set[id]);
     if (Object.keys(set).length || gone.length) await this.store.vault({ set, delete: gone });
 
     await this.store.bump();
@@ -320,7 +334,10 @@ function activate(context) {
   const version = context.extension.packageJSON.version;
   let warned = false;
 
-  store.migrate().catch((e) => {
+  store.join().then((count) => {
+    if (count) { store.bump(); changed.fire(); }
+    return store.migrate();
+  }).catch((e) => {
     vscode.window.showWarningMessage(SERVER_LABEL + ': ' + (e && e.message ? e.message : String(e)));
   });
 

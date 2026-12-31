@@ -31,6 +31,14 @@ check "tmdb test usa a senha salva pelo id"     "$(has "$out" '"ok":true')" "$ou
 out="$(printf '%s' '{"name":"x","id":"a1","type":"postgres","host":"127.0.0.1","port":55432,"user":"tmdb","database":"tmdb","password":"errada"}' | $B --config "$C" test)"
 check "senha digitada vale sobre a salva"       "$(has "$out" '"kind":"auth"')" "$out"
 
+mkdir -p "$D/outro ção"; O="$D/outro ção/connections.json"
+printf '%s' '{"set":{"b2":"nao-vale","c3":"Trazida_1"}}' | $B --config "$O" secret >/dev/null
+out="$(printf '{"adopt":"%s"}' "$O" | $B --config "$C" secret)"
+check "trazer de outro cofre: só as que faltam" "$(has "$out" '"ids":["a1","b2","c3"]')" "$out"
+check "trazer não mostra a senha"               "$([ "$(has "$out" 'Trazida_1')" = 0 ] && echo 1 || echo 0)" "$out"
+out="$(printf '{"adopt":"%s"}' "$D/nao-existe/connections.json" | $B --config "$C" secret)"
+check "trazer de onde não há cofre: nada muda"  "$(has "$out" '"ids":["a1","b2","c3"]')" "$out"
+printf '%s' '{"delete":["c3"]}' | $B --config "$C" secret >/dev/null
 out="$(printf '%s' '{}' | $B --config "$C" secret)"
 check "listar"                                  "$(has "$out" '"ids":["a1","b2"]')" "$out"
 out="$(printf '%s' '{"delete":["a1"]}' | $B --config "$C" secret)"

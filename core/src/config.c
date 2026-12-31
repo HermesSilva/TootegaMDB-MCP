@@ -245,6 +245,22 @@ int secrets_update(const char *config_path, const js_val *set, const js_val *del
     return rc;
 }
 
+int secrets_adopt(const char *config_path, const char *from, tm_err *err)
+{
+    js_doc theirs, mine;
+    if (secrets_load(from, &theirs)) return 0; /* sem cofre lá: nada a trazer */
+    bool have_mine = secrets_load(config_path, &mine) == 0;
+    int n = 0;
+    for (js_val **at = &theirs.root->child; *at;) {
+        if (have_mine && js_get(mine.root, (*at)->key)) *at = (*at)->next; /* a daqui vale */
+        else { n++; at = &(*at)->next; }
+    }
+    int rc = n ? secrets_update(config_path, theirs.root, NULL, err) : 0;
+    if (have_mine) js_free(&mine);
+    js_free(&theirs);
+    return rc;
+}
+
 int cfg_load(tm_config *cfg, const char *path, tm_err *err)
 {
     cfg->items = NULL;

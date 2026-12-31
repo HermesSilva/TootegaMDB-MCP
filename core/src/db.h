@@ -63,6 +63,8 @@ const tm_conn_cfg *cfg_find(const tm_config *cfg, const char *ref, tm_err *err);
 int secrets_load(const char *config_path, js_doc *doc);
 /* Aplica alterações: `set` é um objeto id -> senha; `del`, um array de ids. */
 int secrets_update(const char *config_path, const js_val *set, const js_val *del, tm_err *err);
+/* Traz do cofre de outro arquivo de conexões as senhas que este ainda não tem. */
+int secrets_adopt(const char *config_path, const char *from, tm_err *err);
 int64_t secrets_mtime(const char *config_path);
 
 /* Configuração viva: relê o arquivo quando ele muda em disco. */

@@ -40,7 +40,7 @@ linux: $(SRC) $(HDR)
 windows: $(SRC) $(HDR)
 	@mkdir -p $(DIST)/win32-x64
 	$(MINGW) $(STD) -O2 $(WARN) -D__USE_MINGW_ANSI_STDIO=1 -static -s $(SRC) \
-		-o $(DIST)/win32-x64/tmdb.exe -lws2_32 -lbcrypt -lcrypt32
+		-o $(DIST)/win32-x64/tmdb.exe -lws2_32 -lbcrypt -lcrypt32 -lshell32
 
 clean:
 	rm -rf build
